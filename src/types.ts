@@ -6,8 +6,13 @@ export interface Frontmatter {
   datetime: string;
   slug: string;
   featured: boolean;
-  draft: boolean;
   tags: string[];
+}
+
+export interface Post {
+  frontmatter: Frontmatter;
+  html: string;
+  headings: string[];
 }
 
 export type SocialObjects = {
