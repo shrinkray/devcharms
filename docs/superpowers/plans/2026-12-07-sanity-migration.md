@@ -25,9 +25,11 @@
 ### Task 1: Branch and baseline
 
 **Files:**
+
 - Modify: `.gitignore`
 
 **Interfaces:**
+
 - Produces: `.migration-baseline/`, a copy of `dist/` from the Markdown site.
 
 - [x] **Step 1: Domain posts.** The three are not ready to go live and are marked `draft: true`. Leave them and their files in `public/` uncommitted.
@@ -73,10 +75,12 @@ Expected: build succeeds and `.migration-baseline/rss.xml` exists.
 ### Task 2: Studio and `post` schema
 
 **Files:**
+
 - Create: `studio/` (scaffold), `studio/pnpm-workspace.yaml`, `studio/schemaTypes/post.ts`
 - Modify: `studio/schemaTypes/index.ts`, `studio/sanity.config.ts`, `tsconfig.json`, `.prettierignore`
 
 **Interfaces:**
+
 - Produces: document type `post` with `title`, `slug.current`, `author`, `datetime`, `description`, `tags`, `featured`, `ogImage`, `ogUpload`, `body`.
 
 - [ ] **Step 1: Scaffold outside the repo, with the same pnpm protections**
@@ -134,7 +138,11 @@ export const post = defineType({
   title: "Post",
   type: "document",
   fields: [
-    defineField({ name: "title", type: "string", validation: (r) => r.required() }),
+    defineField({
+      name: "title",
+      type: "string",
+      validation: (r) => r.required(),
+    }),
     defineField({
       name: "slug",
       type: "slug",
@@ -154,7 +162,12 @@ export const post = defineType({
       initialValue: () => new Date().toISOString(),
       validation: (r) => r.required(),
     }),
-    defineField({ name: "description", type: "text", rows: 3, validation: (r) => r.required() }),
+    defineField({
+      name: "description",
+      type: "text",
+      rows: 3,
+      validation: (r) => r.required(),
+    }),
     defineField({
       name: "tags",
       type: "array",
@@ -175,10 +188,18 @@ export const post = defineType({
       type: "image",
       description: "Used instead of the path when set",
     }),
-    defineField({ name: "body", type: "markdown", validation: (r) => r.required() }),
+    defineField({
+      name: "body",
+      type: "markdown",
+      validation: (r) => r.required(),
+    }),
   ],
   orderings: [
-    { title: "Newest", name: "newest", by: [{ field: "datetime", direction: "desc" }] },
+    {
+      title: "Newest",
+      name: "newest",
+      by: [{ field: "datetime", direction: "desc" }],
+    },
   ],
 });
 ```
@@ -243,9 +264,11 @@ git commit -m "feat(studio): add Sanity Studio with a post type"
 ### Task 3: Import the Markdown posts
 
 **Files:**
+
 - Create: `studio/scripts/toDocument.ts`, `studio/scripts/toDocument.test.ts`, `studio/scripts/importPosts.ts`
 
 **Interfaces:**
+
 - Consumes: the `post` type from Task 2.
 - Produces: `toDocument(source: string)` returning a Sanity document with `_id` `post-<slug>` or `drafts.post-<slug>`.
 
@@ -389,10 +412,12 @@ git commit -m "feat(studio): import Markdown posts"
 ### Task 4: Content loader
 
 **Files:**
+
 - Create: `src/loaders/checkPosts.ts`, `src/loaders/sanityPosts.ts`, `src/content.config.ts`, `tests/checkPosts.test.ts`
 - Modify: `package.json`
 
 **Interfaces:**
+
 - Consumes: `post` documents from Task 3.
 - Produces: collection `posts`; entry `data` is `{ title, slug, author, datetime, description, tags, featured, ogImage? }` and `rendered` holds `html` and `metadata.headings`.
 
@@ -589,9 +614,11 @@ git commit -m "feat: load posts from Sanity"
 ### Task 5: Switch the pages to Sanity
 
 **Files:**
+
 - Modify: `src/utils/allPosts.ts`, `src/utils/getSortedPosts.ts`, `src/utils/getUniqueTags.ts`, `src/utils/getPostsByTag.ts`, `src/types.ts`, `src/layouts/PostDetails.astro`, `src/layouts/Posts.astro`, `src/pages/posts/[slug].astro`, `src/pages/tags/[tag].astro`, `src/pages/search.astro`, `src/pages/rss.xml.ts`
 
 **Interfaces:**
+
 - Consumes: collection `posts` from Task 4.
 - Produces: `allPosts: Post[]`, where `Post = { frontmatter: Frontmatter; html: string; headings: string[] }`.
 
@@ -647,7 +674,9 @@ import type { Post } from "../types";
 
 const getUniqueTags = (posts: Post[]) => [
   ...new Set(
-    posts.flatMap((post) => post.frontmatter.tags.map((tag) => slugifyStr(tag))),
+    posts.flatMap((post) =>
+      post.frontmatter.tags.map((tag) => slugifyStr(tag)),
+    ),
   ),
 ];
 
@@ -691,7 +720,7 @@ and replace `<Content />` with:
 - [ ] **Step 8: `src/pages/posts/[slug].astro`.** Replace the `MarkdownInstance` and `Frontmatter` imports with `import type { Post } from "src/types";`. Set `Props.post` to `Post`, and the `post` type inside `PostResult` to `Post`. In `getStaticPaths`, replace the `filteredPosts` declaration with:
 
 ```ts
-  const filteredPosts = allPosts;
+const filteredPosts = allPosts;
 ```
 
 - [ ] **Step 9: `src/pages/tags/[tag].astro`.** Replace the `MarkdownInstance` and `Frontmatter` imports with `import type { Post } from "src/types";`, and `Props.post` with `post: Post;`.
@@ -749,6 +778,7 @@ git commit -m "feat: render the blog from Sanity"
 ### Task 6: Compare with the baseline
 
 **Files:**
+
 - Create: `scripts/compareBuilds.mjs`
 
 - [ ] **Step 1: Create `scripts/compareBuilds.mjs`**

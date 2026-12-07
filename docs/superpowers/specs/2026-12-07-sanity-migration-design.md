@@ -34,18 +34,18 @@ The root `tsconfig.json` excludes `studio/`, and `.gitignore` covers its build o
 
 All 18 current files use all of the frontmatter fields below except the body.
 
-| Field         | Sanity type      | Required | Notes                                  |
-| ------------- | ---------------- | -------- | -------------------------------------- |
-| `title`       | string           | yes      |                                        |
-| `slug`        | slug             | yes      | unique                                 |
-| `author`      | string           | yes      | defaults to "Greg Miller"              |
-| `datetime`    | datetime         | yes      | used for sorting                       |
-| `description` | text             | yes      |                                        |
-| `tags`        | array of strings | yes      | tag input                              |
-| `featured`    | boolean          | yes      | defaults to false                      |
-| `ogImage`     | string           | no       | a path such as `/assets/x.png`         |
-| `ogUpload`    | image            | no       | takes precedence over `ogImage`        |
-| `body`        | markdown         | yes      | `sanity-plugin-markdown`               |
+| Field         | Sanity type      | Required | Notes                           |
+| ------------- | ---------------- | -------- | ------------------------------- |
+| `title`       | string           | yes      |                                 |
+| `slug`        | slug             | yes      | unique                          |
+| `author`      | string           | yes      | defaults to "Greg Miller"       |
+| `datetime`    | datetime         | yes      | used for sorting                |
+| `description` | text             | yes      |                                 |
+| `tags`        | array of strings | yes      | tag input                       |
+| `featured`    | boolean          | yes      | defaults to false               |
+| `ogImage`     | string           | no       | a path such as `/assets/x.png`  |
+| `ogUpload`    | image            | no       | takes precedence over `ogImage` |
+| `body`        | markdown         | yes      | `sanity-plugin-markdown`        |
 
 There is no `draft` field. Sanity's Draft and Publish replaces it.
 

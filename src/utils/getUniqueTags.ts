@@ -3,7 +3,9 @@ import type { Post } from "../types";
 
 const getUniqueTags = (posts: Post[]) => [
   ...new Set(
-    posts.flatMap((post) => post.frontmatter.tags.map((tag) => slugifyStr(tag))),
+    posts.flatMap((post) =>
+      post.frontmatter.tags.map((tag) => slugifyStr(tag)),
+    ),
   ),
 ];
 
