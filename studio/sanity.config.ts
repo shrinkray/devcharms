@@ -12,7 +12,25 @@ export default defineConfig({
   projectId: 'b8pbhvji',
   dataset: 'production',
 
-  plugins: [structureTool(), visionTool(), markdownSchema()],
+  plugins: [
+    structureTool({
+      structure: (S) =>
+        S.list()
+          .title('Content')
+          .items([
+            S.listItem()
+              .title('Posts')
+              .schemaType('post')
+              .child(
+                S.documentTypeList('post')
+                  .title('Posts')
+                  .defaultOrdering([{field: 'datetime', direction: 'desc'}]),
+              ),
+          ]),
+    }),
+    visionTool(),
+    markdownSchema(),
+  ],
 
   schema: {
     types: schemaTypes,
