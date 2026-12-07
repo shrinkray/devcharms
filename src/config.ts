@@ -8,6 +8,7 @@ export const SITE = {
   ogImage: "devcharms-og.jpg",
   lightAndDarkMode: true,
   postPerPage: 3,
+  featuredLimit: 3,
 };
 
 export const LOGO_IMAGE = {

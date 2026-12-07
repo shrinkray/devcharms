@@ -78,25 +78,23 @@ function cleanFeedHtml(html: string, postUrl: string) {
 
 export const GET = async () => {
   const items = await Promise.all(
-    allPosts
-      .filter(({ frontmatter }) => !frontmatter.draft)
-      .map(async (post) => {
-        // Canonical post URLs end with a slash. Without it the site returns
-        // 308, and importers that do not follow that redirect fail the item.
-        const postUrl = new URL(
-          `/posts/${slugify(post.frontmatter)}/`,
-          siteOrigin,
-        ).toString();
+    allPosts.map(async (post) => {
+      // Canonical post URLs end with a slash. Without it the site returns
+      // 308, and importers that do not follow that redirect fail the item.
+      const postUrl = new URL(
+        `/posts/${slugify(post.frontmatter)}/`,
+        siteOrigin,
+      ).toString();
 
-        return {
-          link: postUrl,
-          title: post.frontmatter.title,
-          description: post.frontmatter.description,
-          pubDate: new Date(post.frontmatter.datetime),
-          categories: post.frontmatter.tags?.slice(0, 4) ?? [],
-          content: cleanFeedHtml(await post.compiledContent(), postUrl),
-        };
-      }),
+      return {
+        link: postUrl,
+        title: post.frontmatter.title,
+        description: post.frontmatter.description,
+        pubDate: new Date(post.frontmatter.datetime),
+        categories: post.frontmatter.tags?.slice(0, 4) ?? [],
+        content: cleanFeedHtml(post.html, postUrl),
+      };
+    }),
   );
 
   return rss({

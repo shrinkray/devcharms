@@ -1,0 +1,43 @@
+---
+import { allPosts } from "@utils/allPosts";
+import { getSeries } from "@utils/getSeries";
+import slugify from "@utils/slugify";
+import type { Frontmatter } from "src/types";
+
+export interface Props {
+  post: Frontmatter;
+}
+
+const { post } = Astro.props;
+const series = getSeries(allPosts, post);
+---
+
+{
+  series && (
+    <nav
+      aria-label="Series"
+      class="mt-6 rounded border border-skin-line p-4 text-sm"
+    >
+      <p class="font-semibold">
+        Part {post.seriesPart} of {series.total} in the {series.title} series
+      </p>
+      <ol class="mt-2">
+        {series.parts.map((part) => (
+          <li class="my-1">
+            {part.seriesPart}.{" "}
+            {part.slug === post.slug ? (
+              <span aria-current="page">{part.title}</span>
+            ) : (
+              <a
+                class="text-skin-accent underline underline-offset-4 decoration-dashed"
+                href={`/posts/${slugify(part)}/`}
+              >
+                {part.title}
+              </a>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}

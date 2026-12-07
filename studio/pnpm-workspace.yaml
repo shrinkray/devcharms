@@ -1,0 +1,12 @@
+minimumReleaseAge: 1440
+minimumReleaseAgeStrict: true
+minimumReleaseAgeIgnoreMissingTime: false
+blockExoticSubdeps: true
+trustPolicy: no-downgrade
+trustLockfile: false
+strictDepBuilds: true
+verifyDepsBeforeRun: error
+engineStrict: true
+
+allowBuilds:
+  esbuild: true # Vite bundling; validates its platform binary
