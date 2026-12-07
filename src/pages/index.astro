@@ -5,15 +5,16 @@ import Footer from "@components/Footer.astro";
 import LinkButton from "@components/LinkButton.astro";
 import Hr from "@components/Hr.astro";
 import Card from "@components/Card";
+import { SITE } from "src/config";
 import getSortedPosts from "@utils/getSortedPosts";
 import slugify from "@utils/slugify";
 import Socials from "@components/Socials.astro";
 import { allPosts } from "@utils/allPosts";
 
 const sortedPosts = getSortedPosts(allPosts);
-const featuredPosts = sortedPosts.filter(
-  ({ frontmatter }) => frontmatter.featured,
-);
+const featuredPosts = sortedPosts
+  .filter(({ frontmatter }) => frontmatter.featured)
+  .slice(0, SITE.featuredLimit);
 ---
 
 <Layout>
