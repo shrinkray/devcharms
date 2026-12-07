@@ -15,11 +15,13 @@
     "format:check": "prettier --check .",
     "format": "prettier --write .",
     "cz": "cz",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "test": "node --test tests/*.test.ts studio/scripts/*.test.ts"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.4",
     "@astrojs/rss": "^4.0.19",
+    "@sanity/client": "^8.18.0",
     "astro": "^7.4.2",
     "cheerio": "^1.2.0",
     "fuse.js": "^6.6.2",
