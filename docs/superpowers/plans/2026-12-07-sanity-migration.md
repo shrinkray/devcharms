@@ -813,10 +813,10 @@ Each step changes something public. Get Greg's go-ahead for each.
 - [ ] **Step 1: Deploy the Studio**
 
 ```bash
-pnpm --dir studio exec sanity deploy
+pnpm --dir studio exec sanity deploy --url devcharms
 ```
 
-Choose the hostname `devcharms`, or another if it is taken. Commit any `appId` the command asks you to add to `studio/sanity.cli.ts`.
+This uses Sanity hosting at `devcharms.sanity.studio`. Never pass `--external` or enter a full `https://` address. If the name is taken, use `devcharms-blog`. Commit any `appId` the command asks you to add to `studio/sanity.cli.ts`.
 
 - [ ] **Step 2: Merge and deploy the site** through the usual pull request. Check that the host's install doesn't need `studio/` dependencies.
 

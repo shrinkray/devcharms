@@ -32,3 +32,8 @@ node_modules/
 
 # Generated lockfile
 pnpm-lock.yaml
+
+# Studio build output and lockfile
+studio/dist/
+studio/.sanity/
+studio/pnpm-lock.yaml

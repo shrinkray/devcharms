@@ -29,3 +29,7 @@ allowBuilds:
 overrides:
   lodash: 4.17.23
   tmp: 0.2.5
+
+# The site is the only project here. studio/ installs on its own.
+packages:
+  - "."
