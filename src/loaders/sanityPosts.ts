@@ -19,6 +19,8 @@ const query = `*[_type == "post"]{
   tags,
   "featured": coalesce(featured, false),
   "ogImage": coalesce(ogUpload.asset->url, ogImage),
+  "series": series->title,
+  seriesPart,
   body
 }`;
 
@@ -31,10 +33,12 @@ export const sanityPosts = (): Loader => ({
     checkPosts(posts);
 
     store.clear();
-    for (const { body, ogImage, ...post } of posts) {
+    for (const { body, ...post } of posts) {
+      // GROQ returns null for unset fields; the schema expects them left out.
+      const set = Object.entries(post).filter(([, value]) => value);
       const data = await parseData({
         id: post.slug,
-        data: ogImage ? { ...post, ogImage } : post,
+        data: { ...Object.fromEntries(set), featured: post.featured },
       });
       store.set({ id: post.slug, data, rendered: await renderMarkdown(body) });
     }

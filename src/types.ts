@@ -7,6 +7,8 @@ export interface Frontmatter {
   slug: string;
   featured: boolean;
   tags: string[];
+  series?: string;
+  seriesPart?: number;
 }
 
 export interface Post {

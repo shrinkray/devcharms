@@ -13,6 +13,8 @@ const posts = defineCollection({
     tags: z.array(z.string()),
     featured: z.boolean(),
     ogImage: z.string().optional(),
+    series: z.string().optional(),
+    seriesPart: z.number().optional(),
   }),
 });
 

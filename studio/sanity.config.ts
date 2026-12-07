@@ -26,6 +26,21 @@ export default defineConfig({
                   .title('Posts')
                   .defaultOrdering([{field: 'datetime', direction: 'desc'}]),
               ),
+            S.listItem()
+              .title('Series')
+              .schemaType('series')
+              .child(
+                S.documentTypeList('series')
+                  .title('Series')
+                  .child((id) =>
+                    S.documentList()
+                      .title('Parts')
+                      .apiVersion('2026-12-01')
+                      .filter('_type == "post" && series._ref == $id')
+                      .params({id})
+                      .defaultOrdering([{field: 'seriesPart', direction: 'asc'}]),
+                  ),
+              ),
           ]),
     }),
     visionTool(),

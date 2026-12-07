@@ -33,6 +33,18 @@ export const post = defineType({
       options: {layout: 'tags'},
       validation: (r) => r.required().min(1),
     }),
+    defineField({name: 'series', type: 'reference', to: [{type: 'series'}]}),
+    defineField({
+      name: 'seriesPart',
+      title: 'Part number',
+      type: 'number',
+      hidden: ({document}) => !document?.series,
+      validation: (r) =>
+        r
+          .integer()
+          .min(1)
+          .custom((part, {document}) => (document?.series && !part ? 'Add the part number' : true)),
+    }),
     defineField({name: 'featured', type: 'boolean', initialValue: false}),
     defineField({
       name: 'ogImage',
@@ -48,5 +60,12 @@ export const post = defineType({
     }),
     defineField({name: 'body', type: 'markdown', validation: (r) => r.required()}),
   ],
+  preview: {
+    select: {title: 'title', series: 'series.title', part: 'seriesPart'},
+    prepare: ({title, series, part}) => ({
+      title,
+      subtitle: series ? `${series} · Part ${part ?? '?'}` : undefined,
+    }),
+  },
   orderings: [{title: 'Newest', name: 'newest', by: [{field: 'datetime', direction: 'desc'}]}],
 })

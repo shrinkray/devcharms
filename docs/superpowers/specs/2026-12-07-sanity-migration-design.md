@@ -90,3 +90,10 @@ The three untracked domain posts are not ready to go live. They are imported as 
 5. Add a Sanity webhook that triggers a rebuild on the site's host.
 
 `src/contents/` stays until the live site is confirmed. Removing it is a later change.
+
+## Series (added during implementation)
+
+- A `series` document has a title. A post can reference one and give a part number.
+- Post pages in a series show "Part N of M" and link to the published parts. M is the highest published part number. The RSS feed does not include the box.
+- "Domain names" has three parts, all drafts. "Email security" has two: forwarding, then spoofing.
+- Series are set in Sanity only. Rerunning the import would remove them from posts.
